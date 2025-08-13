@@ -1,0 +1,100 @@
+/* Reset dan Body */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f2f4f8;
+}
+
+/* Wrapper Form */
+.form-wrapper {
+    width: 100%;
+    max-width: 600px;
+    background: #fff;
+    padding: 40px;
+    margin: 60px auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Judul Form */
+.form-title {
+    text-align: center;
+    color: #003366;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Grup Form */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Label */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Input */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="file"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Focus Effect */
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #003366;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 51, 102, 0.2);
+}
+
+/* Textarea */
+.form-group textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* Tombol Submit */
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #003366;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #002244;
+    transform: translateY(-1px);
+}
+
+.cancel-btn {
+    background-color: #ccc;
+    color: #000;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.cancel-btn:hover {
+    background-color: #bbb;
+    transform: translateY(-1px);
+}
+

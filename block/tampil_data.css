@@ -1,0 +1,71 @@
+/* ====== Umum ====== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f6fa;
+    color: #333;
+}
+
+/* ====== Judul Halaman ====== */
+h2 {
+    text-align: center; /* Tengah */
+    color: #003366; /* Biru tua */
+    margin-bottom: 20px;
+}
+
+/* ====== Tabel ====== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* Supaya tidak geser kanan-kiri */
+    font-size: 12px; /* Perkecil font tabel */
+    overflow-x: hidden; /* Hilangkan scroll horizontal */
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+    word-wrap: break-word;
+    border: 1px solid #ccc; /* Garis tabel */
+}
+
+/* ====== Header Tabel ====== */
+th {
+    background-color: #003366; /* Biru tua */
+    color: white;
+    font-weight: bold;
+}
+
+/* Khusus kolom tanggal: jangan patah */
+th.tanggal,
+td.tanggal {
+    white-space: nowrap;
+}
+
+/* ====== Link di tabel ====== */
+a {
+    text-decoration: none;
+}
+
+/* ====== Tombol Aksi (untuk <a>) ====== */
+.btn-edit {
+    display: inline-block;
+    background-color: #555555; /* Abu-abu gelap */
+    color: white !important;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+}
+.btn-edit:hover {
+    background-color: #333333; /* Abu-abu lebih gelap saat hover */
+}
+
+/* Atur lebar kolom pertama (No) */
+table th:first-child,
+table td:first-child {
+    width: 40px; /* Sesuaikan lebar */
+    text-align: center; /* Biar rapi tengah */
+}

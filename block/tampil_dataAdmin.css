@@ -1,0 +1,200 @@
+/* Reset dan Umum */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    display: flex;
+    min-height: 100vh;
+    font-size: 12px;
+    padding-right: 10px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 160px;
+    min-width: 160px;
+    background-color: #003366;
+    color: white;
+    height: 100vh;
+    position: fixed;
+    padding: 20px 0;
+    border-right: 2px solid #002244;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    margin: 0;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.sidebar a:hover {
+    background-color: #002244;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 140px;
+    padding: 30px;
+    flex-grow: 1;
+    width: calc(100% - 160px);
+    overflow-x: auto;
+}
+
+.main-content h2 {
+    color: #003366;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    font-size: 12px;
+    table-layout: fixed;
+    word-wrap: break-word;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    vertical-align: top;
+    font-size: 12px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+}
+
+th {
+    background-color: #003366;
+    color: white;
+    text-align: left;
+}
+
+th.centered, td.centered {
+    text-align: center;
+}
+
+
+/* Gambar */
+td img {
+    max-width: 70px;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    padding: 2px;
+    background-color: white;
+    display: block;
+    margin: 0 auto 5px auto;
+}
+
+/* Link dokumen */
+td a {
+    word-break: break-word;
+    display: inline-block;
+    max-width: 120px;
+    font-size: 13px;
+    color: #003366;
+}
+
+/* Tombol Aksi */
+.btn-edit,
+.btn-delete,
+.btn-download {
+    padding: 4px 10px;
+    text-decoration: none !important;
+    color: white !important;
+    border-radius: 3px;
+    font-size: 10px;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+    margin-bottom: 4px;
+    word-break: break-word;
+}
+
+.btn-edit {
+    background-color: #28a745;
+}
+.btn-edit:hover {
+    background-color: #218838;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+}
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+.btn-download {
+    background-color: #007bff;
+}
+.btn-download:hover {
+    background-color: #0056b3;
+}
+
+/* Hover baris */
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Responsive untuk HP */
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+        width: 100%;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    tr {
+        margin-bottom: 20px;
+    }
+
+    th {
+        text-align: left;
+    }
+
+    td img {
+        max-width: 100%;
+    }
+
+    td a {
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,38 @@
+@import url('../vendor/normalize.css');
+@import url('../vendor/font.css');
+@import url('../block/header.css');
+@import url('../block/navigation.css');
+@import url('../block/about.css');
+@import url('../block/service.css');
+@import url('../block/contact.css');
+@import url('../block/footer.css');
+@import url('../block/whatsapp-buble.css');
+@import url('../block/popup.css');
+@import url('../block/form.css');
+@import url('../block/loader.css');
+@import url('../block/alert.css');
+@import url('../block/alert-success.css' );
+@import url('../block/alert-error.css');    
+@import url('../block/alert-warning.css'); 
+@import url('../block/alert-info.css');
+@import url('../block/tampil_dataAdmin.css');
+@import url('../block/login.css');
+@import url('../block/tampil_data.css');
+@import url('../block/formulir.css');
+@import url('../block/user.css');
+@import url('../block/tampil_User.css');
+@import url('../block/tampil_dataUser.css');
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f0f0;
+    color: #333;
+    width: 100%;
+}

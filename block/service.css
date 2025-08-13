@@ -1,0 +1,90 @@
+/* Container utama untuk seluruh section layanan */
+.services {
+    width: 100%;
+    background-color: #ffffff;
+}
+
+/* Setiap blok layanan */
+.service {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 4rem 8%;
+    flex-wrap: wrap;
+}
+
+/* Untuk membalik posisi teks dan gambar */
+.service.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Konten teks (judul, deskripsi, tombol) */
+.service_text-content {
+    flex: 1 1 400px;
+}
+
+/* Judul */
+.service_title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #000;
+}
+
+/* Deskripsi */
+.service_description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+/* Tombol */
+.service_button {
+    background-color: #15135A;
+    color: #fff;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.service_button:hover {
+    background-color: #2c2a7a;
+}
+
+/* Gambar ikon */
+.service_icon {
+    flex: 1 1 300px;
+    max-width: 300px;
+    width: 100%;
+    margin-left: 2rem;
+}
+
+.service.reverse .service_icon {
+    margin-left: 0;
+    margin-right: 2rem;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .service {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .service.reverse {
+        flex-direction: column;
+    }
+
+    .service_icon {
+        margin: 2rem auto 0 auto;
+    }
+
+    .service.reverse .service_icon {
+        margin: 2rem auto 0 auto;
+    }
+}
