@@ -60,7 +60,6 @@ if (isset($_GET['id'])) {
         addRow($table, "Nama", $data['nama']);
         addRow($table, "NIM", $data['nim']);
         addRow($table, "Email", $data['email']);
-        addRow($table, "Asal Universitas", $data['asaluniv']);
         addRow($table, "Alamat", $data['alamat']);
         addRow($table, "Tujuan Penelitian", $data['tujuanpenelitian']);
 

@@ -70,7 +70,7 @@ if (!$data) {
         
         <button type="submit" class="submit-btn">Simpan Perubahan</button>
         <a href="tampil_dataAdmin.php" class="submit-btn" style="text-align:center; display:inline-block; margin-top:10px; background:#ccc; color:#000;">Batal</a>
-        <a href="tampil_data.php" class="submit-btn" style="text-align:center; display:inline-block; margin-top:10px; background:#ccc; color:#000;">Batal</a>
+        <!-- <a href="tampil_data.php" class="submit-btn" style="text-align:center; display:inline-block; margin-top:10px; background:#ccc; color:#000;">Batal</a> -->
     </form>
 </div>
 

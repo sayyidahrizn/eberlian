@@ -1,71 +1,156 @@
-/* ====== Umum ====== */
+/* ====== Reset & Umum ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 20px;
     background-color: #f5f6fa;
     color: #333;
+    padding: 20px;
 }
 
 /* ====== Judul Halaman ====== */
 h2 {
-    text-align: center; /* Tengah */
-    color: #003366; /* Biru tua */
+    text-align: center;
+    color: #003366;
     margin-bottom: 20px;
+}
+
+/* ====== Top Controls (Pencarian + Pagination Atas) ====== */
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.top-controls form {
+    display: flex;
+    gap: 5px;
+}
+.top-controls input[type="text"] {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 12px;
+}
+.top-controls button {
+    padding: 6px 12px;
+    background-color: #003366;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.top-controls button:hover {
+    background-color: #002244;
 }
 
 /* ====== Tabel ====== */
 table {
     width: 100%;
     border-collapse: collapse;
-    table-layout: fixed; /* Supaya tidak geser kanan-kiri */
-    font-size: 12px; /* Perkecil font tabel */
-    overflow-x: hidden; /* Hilangkan scroll horizontal */
+    font-size: 12px;
+    table-layout: fixed;
+    overflow-x: hidden;
 }
-
 th, td {
     padding: 8px;
     text-align: left;
+    border: 1px solid #ccc;
     word-wrap: break-word;
-    border: 1px solid #ccc; /* Garis tabel */
 }
-
-/* ====== Header Tabel ====== */
 th {
-    background-color: #003366; /* Biru tua */
-    color: white;
+    background-color: #003366;
+    color: #fff;
     font-weight: bold;
-}
-
-/* Khusus kolom tanggal: jangan patah */
-th.tanggal,
-td.tanggal {
-    white-space: nowrap;
 }
 
 /* ====== Link di tabel ====== */
 a {
     text-decoration: none;
+    color: #0066cc;
+}
+a:hover {
+    text-decoration: underline;
 }
 
-/* ====== Tombol Aksi (untuk <a>) ====== */
+/* ====== Tombol Aksi ====== */
 .btn-edit {
     display: inline-block;
-    background-color: #555555; /* Abu-abu gelap */
-    color: white !important;
+    background-color: #3f3e3e;
+    color: #fff !important;
     padding: 5px 10px;
-    border-radius: 4px;
-    font-size: 12px;
+    border-radius: 8px;
+    font-size: 10px;
+    margin-bottom: 4px;
     cursor: pointer;
     text-align: center;
+    transition: background-color 0.2s ease-in-out;
 }
 .btn-edit:hover {
-    background-color: #333333; /* Abu-abu lebih gelap saat hover */
+    background-color: #222;
 }
 
-/* Atur lebar kolom pertama (No) */
+/* ====== Kolom No ====== */
 table th:first-child,
 table td:first-child {
-    width: 40px; /* Sesuaikan lebar */
-    text-align: center; /* Biar rapi tengah */
+    width: 40px;
+    text-align: center;
+}
+
+/* ====== Pagination ====== */
+.pagination {
+    margin-top: 10px;
+    text-align: center;
+}
+.pagination a {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 2px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    color: #003366;
+    background-color: white;
+    font-size: 12px;
+    text-decoration: none;
+}
+.pagination a.active {
+    background-color: #003366;
+    color: white;
+    font-weight: bold;
+}
+.pagination a:hover {
+    background-color: #002244;
+    color: white;
+}
+
+/* ====== Total Data ====== */
+.pagination .total-data {
+    margin-left: 10px;
+    font-weight: bold;
+    color: #003366;
+    font-size: 12px;
+}
+
+/* ====== Responsif ====== */
+@media screen and (max-width: 768px) {
+    table {
+        font-size: 10px;
+    }
+    th, td {
+        padding: 6px;
+    }
+    .btn-edit {
+        font-size: 9px;
+        padding: 4px 8px;
+    }
+    .top-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
 }
