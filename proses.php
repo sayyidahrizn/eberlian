@@ -88,7 +88,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['aksi'])) {
             $nama             = htmlspecialchars($_POST['nama'] ?? '');
             $nim              = htmlspecialchars($_POST['nim'] ?? '');
             $email            = htmlspecialchars($_POST['email'] ?? '');
-            $asaluniv         = htmlspecialchars($_POST['asaluniv'] ?? '');
             $alamat           = htmlspecialchars($_POST['alamat'] ?? '');
             $tujuanpenelitian = htmlspecialchars($_POST['tujuanpenelitian'] ?? '');
             $nomorhp          = htmlspecialchars($_POST['nomorhp'] ?? '');
@@ -141,14 +140,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['aksi'])) {
             }
             
             $query = "INSERT INTO formulir 
-                (nama, nim, email, asaluniv, alamat, tujuanpenelitian, permohonan, permohonan_lain, nomorhp, foto, identitas, surat_permohonan, surat_izin, dokumen, created_at, user_id) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                (nama, nim, email, alamat, tujuanpenelitian, permohonan, permohonan_lain, nomorhp, foto, identitas, surat_permohonan, surat_izin, dokumen, created_at, user_id) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
             $stmt = mysqli_prepare($conn, $query);
             
             if ($stmt) {
-                mysqli_stmt_bind_param($stmt, "sssssssssssssssi", 
-                    $nama, $nim, $email, $asaluniv, $alamat, $tujuanpenelitian, 
+                mysqli_stmt_bind_param($stmt, "ssssssssssssssi", 
+                    $nama, $nim, $email, $alamat, $tujuanpenelitian, 
                     $permohonan, $permohonan_lain, $nomorhp, 
                     $foto, $identitas, $surat_permohonan, $surat_izin, $dokumen, 
                     $created_at, $user_id
@@ -174,7 +173,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['aksi'])) {
             $nama             = htmlspecialchars($_POST['nama'] ?? '');
             $nim              = htmlspecialchars($_POST['nim'] ?? '');
             $email            = htmlspecialchars($_POST['email'] ?? '');
-            $asaluniv         = htmlspecialchars($_POST['asaluniv'] ?? '');
             $alamat           = htmlspecialchars($_POST['alamat'] ?? '');
             $tujuanpenelitian = htmlspecialchars($_POST['tujuanpenelitian'] ?? '');
             $permohonan       = htmlspecialchars($_POST['permohonan'] ?? '');
@@ -182,13 +180,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['aksi'])) {
             $nomorhp          = htmlspecialchars($_POST['nomorhp'] ?? '');
 
             $query = "UPDATE formulir 
-                SET nama=?, nim=?, email=?, asaluniv=?, alamat=?, tujuanpenelitian=?, permohonan=?, permohonan_lain=?, nomorhp=? 
+                SET nama=?, nim=?, email=?, alamat=?, tujuanpenelitian=?, permohonan=?, permohonan_lain=?, nomorhp=? 
                 WHERE id=?";
             $stmt = mysqli_prepare($conn, $query);
             
             if ($stmt) {
-                mysqli_stmt_bind_param($stmt, "sssssssssi", 
-                    $nama, $nim, $email, $asaluniv, $alamat, 
+                mysqli_stmt_bind_param($stmt, "ssssssssi", 
+                    $nama, $nim, $email, $alamat, 
                     $tujuanpenelitian, $permohonan, $permohonan_lain, $nomorhp, $id
                 );
                 mysqli_stmt_execute($stmt);
