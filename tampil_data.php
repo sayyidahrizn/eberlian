@@ -3,7 +3,7 @@ session_start();
 include 'db.php';
 
 // === Pagination ===
-$limit = 10; // jumlah data per halaman
+$limit = 10;
 $page = isset($_GET['page']) && is_numeric($_GET['page']) ? intval($_GET['page']) : 1;
 $offset = ($page - 1) * $limit;
 
@@ -12,11 +12,11 @@ $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $search_sql = '';
 if (!empty($search)) {
     $search_escaped = mysqli_real_escape_string($conn, $search);
-    $search_sql = "WHERE nama LIKE '%$search_escaped%' 
-                   OR nim LIKE '%$search_escaped%' 
-                   OR email LIKE '%$search_escaped%'
-                   OR alamat LIKE '%$search_escaped%'
-                   OR tujuanpenelitian LIKE '%$search_escaped%'";
+    $search_sql = "WHERE nama LIKE '%$search_escaped%'
+                    OR nim LIKE '%$search_escaped%'
+                    OR email LIKE '%$search_escaped%'
+                    OR alamat LIKE '%$search_escaped%'
+                    OR tujuanpenelitian LIKE '%$search_escaped%'";
 }
 
 // Hitung total data
@@ -26,8 +26,8 @@ $total_row = mysqli_fetch_assoc($total_result);
 $total_data = $total_row['total'];
 $total_pages = ceil($total_data / $limit);
 
-// Ambil data dengan pagination
-$query = "SELECT * FROM formulir $search_sql ORDER BY created_at DESC LIMIT $limit OFFSET $offset";
+// Ambil data dengan pagination dan urutkan berdasarkan tanggal pengajuan terbaru
+$query = "SELECT * FROM formulir $search_sql ORDER BY tgl_pengajuan DESC LIMIT $limit OFFSET $offset";
 $result = mysqli_query($conn, $query);
 if (!$result) {
     die("Query gagal: " . mysqli_error($conn));
@@ -46,33 +46,36 @@ function createDownloadLink($id) {
     return "<a href='download_formulir.php?id=$id'>Download</a>";
 }
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>Riwayat Pendaftaran</title>
     <link rel="stylesheet" href="block/tampil_data.css">
+    <style>
+        .btn-disabled {
+            background-color: #cccccc;
+            color: #666666;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    </style>
 </head>
 <body>
 
 <div class="main-content">
     <h2>Riwayat Pendaftaran</h2>
 
-    <!-- Form Pencarian & Pagination Atas -->
     <div class="top-controls">
-        <!-- Form Pencarian -->
         <form method="GET">
             <input type="text" name="search" placeholder="Cari data..." value="<?= htmlspecialchars($search) ?>">
             <button type="submit">Cari</button>
         </form>
 
-        <!-- Tombol Pagination Atas + Total Data -->
         <div class="pagination">
             <a href="?page=1&search=<?= urlencode($search) ?>" class="<?= ($page == 1) ? 'disabled' : '' ?>">|&lt;</a>
             <a href="?page=<?= max(1, $page - 1) ?>&search=<?= urlencode($search) ?>" class="<?= ($page == 1) ? 'disabled' : '' ?>">&lt;</a>
             <a href="?page=<?= min($total_pages, $page + 1) ?>&search=<?= urlencode($search) ?>" class="<?= ($page == $total_pages) ? 'disabled' : '' ?>">&gt;</a>
             <a href="?page=<?= $total_pages ?>&search=<?= urlencode($search) ?>" class="<?= ($page == $total_pages) ? 'disabled' : '' ?>">&gt;|</a>
-
             <span class="total-data">Total Data: <?= $total_data ?></span>
         </div>
     </div>
@@ -108,10 +111,19 @@ function createDownloadLink($id) {
                         $previewSuratIzin = createPreviewLink($row['surat_izin'] ?? '', 'Lihat Surat');
                         $previewBerkasLainnya = createPreviewLink($row['dokumen'] ?? '', 'Lihat Berkas');
                         $downloadFormulir = createDownloadLink($row['id']);
+                        $is_selesai = ($row['status_proses'] === 'selesai');
                     ?>
                     <tr>
                         <td><?= $no++ ?></td>
-                        <td class="tanggal"><?= date('d-m-Y H:i', strtotime($row['created_at'])) ?></td>
+                        <td class="tanggal">
+                            <?php 
+                            if (!empty($row['tgl_pengajuan'])) {
+                                echo date('d-m-Y H:i', strtotime($row['tgl_pengajuan']));
+                            } else {
+                                echo "-";
+                            }
+                            ?>
+                        </td>
                         <td><?= htmlspecialchars($row['nama'] ?? '') ?></td>
                         <td><?= htmlspecialchars($row['nim'] ?? '') ?></td>
                         <td><?= htmlspecialchars($row['email'] ?? '') ?></td>
@@ -119,10 +131,9 @@ function createDownloadLink($id) {
                         <td><?= nl2br(htmlspecialchars($row['tujuanpenelitian'] ?? '')) ?></td>
                         <td>
                             <?php
-                                $permohonan_data = explode(', ', $row['permohonan'] ?? '');
-                                echo implode('<br>', array_map('htmlspecialchars', $permohonan_data));
-                                $permohonan_lain = htmlspecialchars($row['permohonan_lain'] ?? '');
-                                if (!empty($permohonan_lain)) echo '<br>Yang lain: ' . $permohonan_lain;
+                                // Menggunakan nama kolom yang benar: 'permohonan_data'
+                                $permohonan_data_array = explode(', ', $row['permohonan_data'] ?? '');
+                                echo implode('<br>', array_map('htmlspecialchars', $permohonan_data_array));
                             ?>
                         </td>
                         <td><?= htmlspecialchars($row['nomorhp'] ?? '') ?></td>
@@ -133,15 +144,19 @@ function createDownloadLink($id) {
                         <td><?= $previewBerkasLainnya ?></td>
                         <td><?= $downloadFormulir ?></td>
                         <td>
-                            <a class="btn-edit" href="edit.php?id=<?= $row['id'] ?>">Edit Formulir</a><br>
-                            <a class="btn-edit" href="edit.php?id=<?= $row['id'] ?>">Akhiri Proses</a>
+                            <?php if ($is_selesai): ?>
+                                <a class="btn-edit btn-disabled" href="#" onclick="return false;">Edit Formulir</a><br>
+                                <span class="btn-status">Proses Selesai</span>
+                            <?php else: ?>
+                                <a class="btn-edit" href="edit.php?id=<?= $row['id'] ?>">Edit Formulir</a><br>
+                                <a class="btn-edit" href="akhiri_proses.php?id=<?= $row['id'] ?>" onclick="return confirm('Apakah Anda yakin ingin mengakhiri proses ini? Setelah diakhiri, data tidak bisa diedit lagi.');">Akhiri Proses</a>
+                            <?php endif; ?>
                         </td>
                     </tr>
                 <?php endwhile; ?>
             </tbody>
         </table>
 
-        <!-- Pagination Bawah (Nomor Halaman Lengkap) -->
         <div class="pagination">
             <?php
             $adjacents = 2;

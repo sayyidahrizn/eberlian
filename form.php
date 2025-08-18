@@ -48,7 +48,10 @@ session_start();
         </div>
         
         <div class="form-group">
-            <label>Permohonan:</label>
+            <div>
+                <input type="checkbox" id="permohonan" name="permohonan[]" value="permohonan">
+                <label for="permohonan">Permohonan</label>
+            </div>
             <div>
                 <input type="checkbox" id="salinan-putusan" name="permohonan[]" value="salinan putusan">
                 <label for="salinan-putusan">Salinan Putusan</label>
@@ -90,6 +93,7 @@ session_start();
         </div>
         
         <button type="submit" class="submit-btn">Kirim</button>
+                <a href="index.html" class="submit-btn" style="text-align:center; display:inline-block; margin-top:10px; background:#ccc; color:#000;">Batal</a>
     </form>
 </div>
 

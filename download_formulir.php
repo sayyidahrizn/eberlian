@@ -1,16 +1,31 @@
 <?php
+// Pastikan tidak ada spasi atau karakter lain sebelum tag PHP ini.
+
 require 'vendor/autoload.php'; // Composer autoload PHPWord
 
 use PhpOffice\PhpWord\PhpWord;
 use PhpOffice\PhpWord\IOFactory;
-use PhpOffice\PhpWord\Shared\Html;
+use PhpOffice\PhpWord\SimpleType\Jc;
 
+// Tampilkan semua error untuk debugging. Hapus baris ini di lingkungan produksi.
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+// Sertakan file koneksi database.
 include 'db.php';
+
+// Pastikan koneksi database menggunakan encoding UTF-8 untuk menghindari masalah karakter.
+mysqli_set_charset($conn, "utf8mb4");
 
 if (isset($_GET['id'])) {
     $id = intval($_GET['id']);
-    $query = mysqli_query($conn, "SELECT * FROM formulir WHERE id = $id");
-    $data = mysqli_fetch_assoc($query);
+    
+    // Gunakan prepared statement untuk keamanan SQL Injection
+    $stmt = mysqli_prepare($conn, "SELECT * FROM formulir WHERE id = ?");
+    mysqli_stmt_bind_param($stmt, "i", $id);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $data = mysqli_fetch_assoc($result);
 
     if ($data) {
         $phpWord = new PhpWord();
@@ -31,7 +46,7 @@ if (isset($_GET['id'])) {
         $section->addText(
             'FORMULIR PENDAFTARAN PENELITIAN .....',
             ['bold' => true, 'size' => 14],
-            ['alignment' => \PhpOffice\PhpWord\SimpleType\Jc::CENTER]
+            ['alignment' => Jc::CENTER]
         );
 
         $section->addTextBreak(2); // Jarak vertikal
@@ -42,11 +57,6 @@ if (isset($_GET['id'])) {
             'borderColor' => '999999',
             'cellMargin' => 80,
         ];
-        $styleFirstRow = [
-            'bgColor' => 'DDDDDD',
-            'bold' => true
-        ];
-
         $phpWord->addTableStyle('FormTable', $styleTable);
         $table = $section->addTable('FormTable');
 
@@ -70,20 +80,41 @@ if (isset($_GET['id'])) {
         $section->addTextBreak(4);
         $section->addText($data['nama']);
 
-        // Nama file
-        $filename = 'formulir_pendaftaran_' . preg_replace('/\s+/', '_', strtolower($data['nama'])) . '.docx';
+        // Sanitasi nama file untuk menghindari karakter yang tidak valid
+        $sanitized_name = preg_replace('/[^a-zA-Z0-9\s]/', '', $data['nama']);
+        $filename = 'formulir_pendaftaran_' . preg_replace('/\s+/', '_', strtolower($sanitized_name)) . '.docx';
+
+        // --- Bagian Penting untuk Mengatasi File Rusak ---
+
+        // Bersihkan buffer output yang mungkin ada sebelumnya
+        // Ini adalah langkah kunci untuk menghindari korupsi file.
+        if (ob_get_length()) {
+            ob_end_clean();
+        }
 
         // Header untuk download
         header('Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-        header("Content-Disposition: attachment; filename=\"$filename\"");
+        header("Content-Disposition: attachment; filename=\"" . basename($filename) . "\"");
+        header('Content-Transfer-Encoding: binary');
+        header('Expires: 0');
+        header('Cache-Control: must-revalidate');
+        header('Pragma: public');
 
-        // Simpan ke output
+        // Simpan file ke output (stdout)
         $objWriter = IOFactory::createWriter($phpWord, 'Word2007');
         $objWriter->save("php://output");
+        
+        // Hentikan eksekusi skrip setelah pengiriman file
         exit;
     } else {
-        echo "Data tidak ditemukan!";
+        // Jika data tidak ditemukan, berikan pesan error yang jelas.
+        http_response_code(404);
+        echo "Data dengan ID tidak ditemukan.";
+        exit;
     }
 } else {
-    echo "ID tidak valid!";
+    // Jika ID tidak valid atau tidak ada, berikan pesan error.
+    http_response_code(400);
+    echo "ID formulir tidak valid.";
+    exit;
 }

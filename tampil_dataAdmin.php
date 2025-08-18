@@ -2,12 +2,6 @@
 session_start();
 include 'db.php';
 
-// Pastikan admin login
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
-    header("Location: login.php");
-    exit();
-}
-
 // Pagination
 $limit = 10;
 $page = isset($_GET['page']) && is_numeric($_GET['page']) ? intval($_GET['page']) : 1;
@@ -33,7 +27,7 @@ $total_data = $total_row['total'];
 $total_pages = ceil($total_data / $limit);
 
 // Ambil data
-$query = "SELECT * FROM formulir $search_sql ORDER BY created_at DESC LIMIT $limit OFFSET $offset";
+$query = "SELECT * FROM formulir $search_sql ORDER BY tgl_pengajuan DESC LIMIT $limit OFFSET $offset";
 $result = mysqli_query($conn, $query);
 if (!$result) die("Query gagal: " . mysqli_error($conn));
 
@@ -46,7 +40,7 @@ function createPreviewLink($filePath, $linkText) {
 
 // Fungsi download formulir
 function createDownloadLink($id) {
-    return "<a class='btn-download' href='generate_form.php?id=$id'>Download</a>";
+    return "<a class='btn-download' href='download_formulir.php?id=$id'>Download</a>";
 }
 ?>
 
@@ -121,7 +115,7 @@ function createDownloadLink($id) {
                     ?>
                     <tr>
                         <td class="centered"><?= $no++ ?></td>
-                        <td><?= date('d-m-Y H:i', strtotime($row['created_at'])) ?></td>
+                        <td><?= !empty($row['tgl_pengajuan']) ? date('d-m-Y H:i', strtotime($row['tgl_pengajuan'])) : '-' ?></td>
                         <td><?= htmlspecialchars($row['nama'] ?? '') ?></td>
                         <td><?= htmlspecialchars($row['nim'] ?? '') ?></td>
                         <td><?= htmlspecialchars($row['email'] ?? '') ?></td>
@@ -129,10 +123,8 @@ function createDownloadLink($id) {
                         <td><?= nl2br(htmlspecialchars($row['tujuanpenelitian'] ?? '')) ?></td>
                         <td>
                             <?php
-                                $permohonan_data = explode(', ', $row['permohonan'] ?? '');
+                                $permohonan_data = explode(', ', $row['permohonan_data'] ?? '');
                                 echo implode('<br>', array_map('htmlspecialchars', $permohonan_data));
-                                $permohonan_lain = htmlspecialchars($row['permohonan_lain'] ?? '');
-                                if (!empty($permohonan_lain)) echo '<br>Yang lain: '.$permohonan_lain;
                             ?>
                         </td>
                         <td><?= htmlspecialchars($row['nomorhp'] ?? '') ?></td>

@@ -6,12 +6,16 @@ require 'vendor/autoload.php';
 use PhpOffice\PhpWord\PhpWord;
 use PhpOffice\PhpWord\IOFactory;
 
-// Pengecekan keamanan: Aksi 'login' sudah tidak ada di sini.
-// Semua aksi yang tersisa memerlukan session.
-if (!isset($_SESSION['user_id'])) {
-    $_SESSION['error'] = "Anda harus login untuk melakukan aksi ini.";
-    header("Location: login.php");
-    exit;
+// Fungsi untuk menentukan URL pengalihan
+function getRedirectUrl($defaultUrl) {
+    if (isset($_POST['redirect_to']) && !empty($_POST['redirect_to'])) {
+        $redirect_url = filter_var($_POST['redirect_to'], FILTER_SANITIZE_URL);
+        // Tambahan keamanan: pastikan URL mengarah ke halaman yang valid
+        if (strpos($redirect_url, 'tampil_data.php') !== false || strpos($redirect_url, 'tampil_dataAdmin.php') !== false) {
+            return $redirect_url;
+        }
+    }
+    return $defaultUrl;
 }
 
 // -------------------- POST ACTION --------------------
@@ -20,15 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['aksi'])) {
 
         // -------------------- TAMBAH USER --------------------
         case 'tambah_user':
-            // Pengecekan role admin
-            if ($_SESSION['role'] !== 'admin') {
-                $_SESSION['error'] = "Anda tidak memiliki hak akses untuk menambah user.";
-                header("Location: user.php");
-                exit;
-            }
-            
             $username = htmlspecialchars($_POST['username']);
-            $password = password_hash($_POST['password'], PASSWORD_DEFAULT); // Menggunakan password_hash() yang benar
+            $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
             $role     = $_POST['role'];
 
             $query = "INSERT INTO users (username, password, role) VALUES (?, ?, ?)";
@@ -46,13 +43,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['aksi'])) {
 
         // -------------------- EDIT USER --------------------
         case 'edit_user':
-            // Pengecekan role admin
-            if ($_SESSION['role'] !== 'admin') {
-                $_SESSION['error'] = "Anda tidak memiliki hak akses untuk mengedit user.";
-                header("Location: user.php");
-                exit;
-            }
-            
             $id       = $_POST['id'];
             $username = htmlspecialchars($_POST['username']);
             $role     = $_POST['role'];
@@ -83,26 +73,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['aksi'])) {
 
         // -------------------- TAMBAH FORMULIR --------------------
         case 'tambah':
-            $user_id = $_SESSION['user_id'];
-            
             $nama             = htmlspecialchars($_POST['nama'] ?? '');
             $nim              = htmlspecialchars($_POST['nim'] ?? '');
             $email            = htmlspecialchars($_POST['email'] ?? '');
             $alamat           = htmlspecialchars($_POST['alamat'] ?? '');
             $tujuanpenelitian = htmlspecialchars($_POST['tujuanpenelitian'] ?? '');
             $nomorhp          = htmlspecialchars($_POST['nomorhp'] ?? '');
-            $created_at       = date("Y-m-d H:i:s");
 
             $permohonan_array = $_POST['permohonan'] ?? [];
-            $permohonan_lain  = isset($_POST['permohonan_lain']) ? htmlspecialchars($_POST['permohonan_lain']) : '';
+            $permohonan_lain  = htmlspecialchars($_POST['permohonan_lain'] ?? '');
 
-            if (is_array($permohonan_array) && in_array('Yang lain', $permohonan_array) && !empty($permohonan_lain)) {
-                $key = array_search('Yang lain', $permohonan_array);
-                if ($key !== false) {
-                    $permohonan_array[$key] = 'Yang lain: ' . $permohonan_lain;
-                }
+            if (in_array('Yang lain', $permohonan_array) && !empty($permohonan_lain)) {
+                $permohonan_array = array_diff($permohonan_array, ['Yang lain']);
+                $permohonan_array[] = "Yang lain: " . $permohonan_lain;
             }
-            $permohonan = implode(', ', $permohonan_array);
+            $permohonan_data = implode(', ', $permohonan_array);
 
             $uploadDir = "uploads/";
             if (!is_dir($uploadDir)) {
@@ -114,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['aksi'])) {
                     $fileName = $_FILES[$field]['name'];
                     $tmpName  = $_FILES[$field]['tmp_name'];
                     $ext      = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
-
+                    
                     if ($allowedExtensions && !in_array($ext, $allowedExtensions)) {
                         return null;
                     }
@@ -138,19 +123,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['aksi'])) {
                 header("Location: tampil_data.php");
                 exit;
             }
-            
+
             $query = "INSERT INTO formulir 
-                (nama, nim, email, alamat, tujuanpenelitian, permohonan, permohonan_lain, nomorhp, foto, identitas, surat_permohonan, surat_izin, dokumen, created_at, user_id) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                (nama, nim, email, alamat, tujuanpenelitian, nomorhp, permohonan_data, foto, identitas, surat_permohonan, surat_izin, dokumen, status, tgl_pengajuan, tgl_update) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Menunggu', NOW(), NOW())";
 
             $stmt = mysqli_prepare($conn, $query);
             
             if ($stmt) {
-                mysqli_stmt_bind_param($stmt, "ssssssssssssssi", 
-                    $nama, $nim, $email, $alamat, $tujuanpenelitian, 
-                    $permohonan, $permohonan_lain, $nomorhp, 
-                    $foto, $identitas, $surat_permohonan, $surat_izin, $dokumen, 
-                    $created_at, $user_id
+                mysqli_stmt_bind_param($stmt, "ssssssssssss", 
+                    $nama, $nim, $email, $alamat, $tujuanpenelitian, $nomorhp, $permohonan_data,
+                    $foto, $identitas, $surat_permohonan, $surat_izin, $dokumen
                 );
                 mysqli_stmt_execute($stmt);
                 mysqli_stmt_close($stmt);
@@ -159,55 +142,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['aksi'])) {
             $_SESSION['popup_status'] = "success";
             header("Location: tampil_data.php");
             exit;
-
-        // -------------------- EDIT FORMULIR --------------------
-        case 'edit':
-            // Pengecekan role admin
-            if ($_SESSION['role'] !== 'admin') {
-                $_SESSION['error'] = "Anda tidak memiliki hak akses untuk mengedit formulir.";
-                header("Location: tampil_data.php");
-                exit;
-            }
             
+        // -------------------- EDIT FORMULIR (PERBAIKAN) --------------------
+        case 'edit':
             $id               = $_POST['id'];
             $nama             = htmlspecialchars($_POST['nama'] ?? '');
             $nim              = htmlspecialchars($_POST['nim'] ?? '');
             $email            = htmlspecialchars($_POST['email'] ?? '');
             $alamat           = htmlspecialchars($_POST['alamat'] ?? '');
             $tujuanpenelitian = htmlspecialchars($_POST['tujuanpenelitian'] ?? '');
-            $permohonan       = htmlspecialchars($_POST['permohonan'] ?? '');
-            $permohonan_lain  = htmlspecialchars($_POST['permohonan_lain'] ?? '');
             $nomorhp          = htmlspecialchars($_POST['nomorhp'] ?? '');
 
+            $permohonan_array = $_POST['permohonan_data'] ?? [];
+            $permohonan_lain  = htmlspecialchars($_POST['permohonan_lain'] ?? '');
+
+            if (in_array('Yang lain', $permohonan_array) && !empty($permohonan_lain)) {
+                $permohonan_array = array_diff($permohonan_array, ['Yang lain']);
+                $permohonan_array[] = "Yang lain: " . $permohonan_lain;
+            }
+            $permohonan_data = implode(', ', $permohonan_array);
+
             $query = "UPDATE formulir 
-                SET nama=?, nim=?, email=?, alamat=?, tujuanpenelitian=?, permohonan=?, permohonan_lain=?, nomorhp=? 
+                SET nama=?, nim=?, email=?, alamat=?, tujuanpenelitian=?, permohonan_data=?, nomorhp=?, tgl_update=NOW() 
                 WHERE id=?";
             $stmt = mysqli_prepare($conn, $query);
             
             if ($stmt) {
-                mysqli_stmt_bind_param($stmt, "ssssssssi", 
+                mysqli_stmt_bind_param($stmt, "sssssssi", 
                     $nama, $nim, $email, $alamat, 
-                    $tujuanpenelitian, $permohonan, $permohonan_lain, $nomorhp, $id
+                    $tujuanpenelitian, $permohonan_data, $nomorhp, $id
                 );
                 mysqli_stmt_execute($stmt);
                 mysqli_stmt_close($stmt);
             }
             $_SESSION['popup_message'] = "Data berhasil diperbarui!";
             $_SESSION['popup_status'] = "success";
-            header("Location: tampil_dataAdmin.php");
+
+            // Mengalihkan kembali ke halaman asal
+            header("Location: " . getRedirectUrl('tampil_dataAdmin.php'));
             exit;
     }
 }
 
 // -------------------- HAPUS USER --------------------
 if (isset($_GET['hapus_user'])) {
-    // Pengecekan role admin
-    if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
-        $_SESSION['error'] = "Anda tidak memiliki hak akses untuk menghapus user.";
-        header("Location: login.php");
-        exit;
-    }
-    
     $id = intval($_GET['hapus_user']);
     $stmt = $conn->prepare("DELETE FROM users WHERE id = ?");
     if ($stmt) {
@@ -223,14 +201,14 @@ if (isset($_GET['hapus_user'])) {
 
 // -------------------- HAPUS DATA PENDAFTAR --------------------
 if (isset($_GET['hapus'])) {
-    // Pengecekan role admin
-    if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
-        $_SESSION['error'] = "Anda tidak memiliki hak akses untuk menghapus data pendaftar.";
-        header("Location: login.php");
-        exit;
+    $id = intval($_GET['hapus']);
+    
+    // Ambil URL pengalihan dari GET, atau gunakan default
+    $redirect_url = 'tampil_dataAdmin.php';
+    if (isset($_GET['redirect_to']) && !empty($_GET['redirect_to'])) {
+        $redirect_url = filter_var($_GET['redirect_to'], FILTER_SANITIZE_URL);
     }
 
-    $id = intval($_GET['hapus']);
     $stmt = $conn->prepare("DELETE FROM formulir WHERE id = ?");
     if ($stmt) {
         $stmt->bind_param("i", $id);
@@ -239,19 +217,14 @@ if (isset($_GET['hapus'])) {
     }
     $_SESSION['popup_message'] = "Data pendaftar berhasil dihapus!";
     $_SESSION['popup_status'] = "success";
-    header("Location: tampil_dataAdmin.php");
+
+    // Mengalihkan kembali ke halaman asal
+    header("Location: " . $redirect_url);
     exit;
 }
 
-// =================== HAPUS SURAT PERSETUJUAN (ADMIN) ===================
+// -------------------- HAPUS SURAT PERSETUJUAN (ADMIN) --------------------
 if (isset($_GET['hapus_persetujuan']) && isset($_GET['file'])) {
-    // Pengecekan role admin
-    if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
-        $_SESSION['error'] = "Anda tidak memiliki hak akses untuk menghapus surat persetujuan.";
-        header("Location: login.php");
-        exit;
-    }
-    
     $id = intval($_GET['hapus_persetujuan']);
     $fileName = basename($_GET['file']); 
 
@@ -271,4 +244,3 @@ if (isset($_GET['hapus_persetujuan']) && isset($_GET['file'])) {
     header("Location: file.php");
     exit;
 }
-?>
