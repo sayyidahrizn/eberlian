@@ -50,16 +50,13 @@
     padding: 14px 18px;
     box-shadow: 0 1px 6px rgba(25, 25, 112, 0.06);
     text-decoration: none;
-    /* Make sure links have no underline */
     transition: background 0.2s, box-shadow 0.2s;
     cursor: pointer;
-    /* Show pointer on hover */
 }
 
 .contact_item:hover {
     background: #e0e6f6;
     box-shadow: 0 2px 12px rgba(25, 25, 112, 0.13);
-    text-decoration: none;
 }
 
 .contact_icon {
@@ -96,18 +93,15 @@
     .contact {
         padding: 40px 20px;
     }
-
     .contact-main {
         flex-direction: column;
         gap: 32px;
     }
-
     .contact-map {
         max-width: 100%;
         min-width: 0;
         height: 240px;
     }
-
     .contact_title,
     .contact_subtitle {
         max-width: 100%;

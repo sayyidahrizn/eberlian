@@ -1,8 +1,8 @@
 .header {
     width: 100%;
     min-height: 100vh;
-    padding: 0% 10%;
-    background-color: #191970;
+    padding: 0 10%;
+    background: linear-gradient(90deg, #191970 50%, #0c0c53 100%);
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -16,64 +16,84 @@
     flex-direction: column;
     align-items: flex-start;
     z-index: 1;
-    flex: 1 1 0;
+    flex: 1;
     min-width: 60%;
+    color: #fff;
+}
+
+.header_logos {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header_logo {
+    width: 100px;
+    height: auto;
+}
+
+.header_logo-outline {
+    width: 150px;
 }
 
 .header_title {
-    font-size: 7rem;
-    font-weight: bolder;
+    font-size: 4rem;
+    font-weight: 700;
     color: #fff;
     text-align: left;
     margin: 0;
-    position: relative;
-    z-index: 1;
+    line-height: 1.1;
 }
 
 .header_title span {
-    color: #ff6347;
-    position: relative;
-    z-index: 1;
+    font-size: 6rem;
+    color: #fff;
+    font-weight: 900;
+    line-height: 1.1;
 }
 
 .header_subtitle {
-    font-size: 2rem;
+    font-size: 1.5rem;
     color: #fff;
     text-align: left;
-    margin-top: 20px;
-    position: relative;
-    z-index: 1;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    border-top: 2px solid #fff;
+    padding-top: 15px;
+    max-width: 400px;
+    word-break: break-word;
 }
 
 .header_button {
     width: 200px;
     height: 50px;
-    background-color: #ff6347;
-    color: #fff;
+    background-color: #fff;
+    color: #191970;
     border: none;
     padding: 10px 20px;
-    font-size: 1rem;
+    font-size: 1.2rem;
     font-weight: bold;
     cursor: pointer;
-    border-radius: 5px;
-    margin: 100px 0 0 0;
+    border-radius: 50px;
+    margin: 20px 0 0 0;
     transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
 .header_button:hover {
     transform: scale(1.05);
-    background-color: #e55347;
-    color: #fff;
+    background-color: #f0f0f0;
 }
 
 .header_image {
     width: 100%;
     max-width: 50%;
-    min-width: 180px;
+    min-width: 300px;
     height: auto;
     z-index: 1;
     flex-shrink: 0;
-    filter: drop-shadow(0px 0px 100px #ffffff50);
+    filter: drop-shadow(0px 0px 50px rgba(0, 0, 0, 0.4));
 }
 
 /* Responsive styles for header */
@@ -82,42 +102,41 @@
         padding: 10% 5% 5% 5%;
         height: auto;
     }
-
-    .header_content {
-        width: 100%;
-        min-width: 0;
-        align-items: flex-start;
-    }
-
     .header_title {
+        font-size: 3.5rem;
+    }
+    .header_title span {
         font-size: 5rem;
     }
-
     .header_subtitle {
-        font-size: 1.5rem;
+        font-size: 1.2rem;
     }
-
 }
 
 @media (max-width: 990px) {
     .header {
         padding: 18% 5% 8% 5%;
         height: auto;
-        min-height: 0;
-        min-height: none;
+        flex-direction: column;
+        text-align: center;
     }
-
     .header_content {
-        width: 100%;
-        align-items: flex-start;
+        align-items: center;
+        margin-bottom: 30px;
     }
-
-    .header_title {
-        font-size: 3rem;
+    .header_image {
+        max-width: 80%;
+        min-width: 250px;
     }
-
+    .header_title,
     .header_subtitle {
-        font-size: 1.2rem;
+        text-align: center;
+    }
+    .header_subtitle {
+        max-width: 100%;
+    }
+    .header_button {
+        margin-top: 20px;
     }
 }
 
@@ -125,57 +144,33 @@
     .header {
         padding: 28% 5% 12% 5%;
     }
-
     .header_title {
-        font-size: 2rem;
+        font-size: 2.5rem;
     }
-
+    .header_title span {
+        font-size: 3.5rem;
+    }
     .header_subtitle {
         font-size: 1rem;
     }
-
     .header_button {
         font-size: 0.9rem;
         padding: 8px 10px;
         margin: 30px 0 0 0;
-    }
-
-    .header_image {
-        width: 80%;
-        max-width: 200px;
-        margin: 20px auto 0 auto;
     }
 }
 
 @media (max-width: 450px) {
     .header {
         padding: 30% 5% 15% 5%;
-        flex-direction: column-reverse;
     }
-
     .header_title {
-        font-size: 1.5rem;
-        align-self: center;
-        text-align: center;
+        font-size: 2rem;
     }
-
+    .header_title span {
+        font-size: 2.5rem;
+    }
     .header_subtitle {
         font-size: 0.9rem;
-        align-self: center;
-        text-align: center;
     }
-
-    .header_button {
-        font-size: 0.8rem;
-        padding: 6px 8px;
-        margin: 20px 0 0 0;
-        align-self: center;
-    }
-
-    .header_image {
-        width: 90%;
-        max-width: 150px;
-        margin: 15px auto 0 auto;
-    }
-
 }

@@ -15,9 +15,8 @@
 </head>
 
 <body style="overflow-x: hidden">
-    <!-- Navigasi -->
     <section class="navigation">
-        <a class="navigation_logo" href="#">E-Berlian</a>
+        <img class="navigation_logo" src="resource/image/logo-text-e-berlian.png" alt="E-Berlian">
         <div class="hamburger" id="hamburger">
             <span></span>
             <span></span>
@@ -32,51 +31,53 @@
         </div>
     </section>
 
-    <!-- Header -->
-    <section class="header" id="vanta">
+    <section class="header">
         <div class="header_content">
-            <h1 class="header_title">Selamat Datang <br>di <span>E-Berlian</span></h1>
+            <div class="header_logos">
+                <img class="header_logo" src="resource/image/logo-pnk.png" alt="Logo PNK">
+                <img class="header_logo header_logo-outline" src="resource/image/logo-bnb.png" alt="Logo Berakhlak">
+            </div>
+            <h1 class="header_title">Selamat Datang <br>di <span><span><img class="header_text-logo" 
+                src="resource/image/logo-text-e-berlian.png" alt="E-Berlian"></span></span></h1>
             <p class="header_subtitle">Elektronik Berkas Penelitian Secara Online</p>
-            <button class="header_button" onclick="smoothScrollTo(aboutSection, 400)">Selanjutnya</button>
+            <button class="header_button" onclick="smoothScrollTo('about')">Selanjutnya</button>
         </div>
-        <img class="header_image" src="resource/image/logo-e-berlian.png" alt="">
+        <img class="header_image" src="resource/image/logo-e-berlian-alternate.png" alt="Orang memegang tablet">
     </section>
 
-    <!-- Tentang -->
     <section class="about" id="about">
         <div class="about_content">
-            <p class="about_title">Tentang<br><span>E-Berlian</span><br>Elektronik Berkas Penelitian Secara Online</p>
-            <p class="about_subtitle">
-                <span>E-Berlian</span> adalah sebuah platform digital yang dikembangkan oleh <span>Pengadilan Negeri Kediri</span>
-                untuk memfasilitasi proses pengajuan permohonan izin penelitian dan riset secara online.
+            <h2 class="about_title">Tentang <br><span>E-Berlian</span></h2>
+            <p class="about_subtitle"><span>E-Berlian</span> adalah sebuah platform digital yang dikembangkan oleh
+                <span>Pengadilan Negeri Kediri</span> untuk memfasilitasi proses pengajuan permohonan izin penelitian dan riset
+                secara online. Aplikasi ini ditujukan khusus bagi mahasiswa dari universitas atau perguruan tinggi yang
+                ingin melakukan penelitian atau riset di lingkungan Pengadilan Negeri Kediri.
             </p>
-            <img class="about_content_corner-top about_image" src="resource/image/corner-accent.png" alt="">
-            <img class="about_content_corner-bottom about_image" src="resource/image/corner-accent.png" alt="">
+            <img class="about_content_corner-top" src="resource/image/corner-accent.png" alt="">
+            <img class="about_content_corner-bottom" src="resource/image/corner-accent.png" alt="">
         </div>
     </section>
 
-    <!-- Pendaftaran dan Pengumuman -->
     <section class="services">
         <div class="service" id="registration">
             <div class="service_text-content">
                 <p class="service_title">Pendaftaran</p>
                 <p class="service_description">Pendaftaran dapat dilakukan dengan mengklik tombol di bawah dan mengisi formulir yang tersedia.</p>
                 <button class="service_button" onclick="redirectToRegistration()">Isi Formulir</button>
-                <button class="service_button" onclick="redirectToData()">Data Pendaftaran</button>
+                <button class="service_button" onclick="redirectToData()">Data Pendaftar</button>
             </div>
             <img src="resource/image/pendaftaran-icon.png" alt="Icon Pendaftaran" class="service_icon">
         </div>
         <div class="service reverse" id="announcement">
             <div class="service_text-content">
                 <p class="service_title">Pengumuman</p>
-                <p class="service_description">Status pendaftaran bisa dilihat dengan klik tombol dibawah, anda bisa memantau secara berkala untuk mengetahui hasil verifikasi permohonan anda.</p>
+                <p class="service_description">Status pendaftaran bisa dilihat dengan klik tombol di bawah, anda bisa memantau secara berkala untuk mengetahui hasil verifikasi permohonan anda.</p>
                 <button class="service_button" onclick="redirectToAnnouncement()">Lihat Pengumuman</button>
             </div>
             <img src="resource/image/pengumuman-icon.png" alt="Icon Pengumuman" class="service_icon">
         </div>
     </section>
 
-    <!-- Kontak -->
     <section class="contact" id="contact">
         <p class="contact_title">Kontak</p>
         <p class="contact_subtitle">Jika ada pertanyaan lebih lanjut, silahkan hubungi kami di kontak berikut</p>
@@ -100,41 +101,20 @@
                 </a>
             </div>
             <div class="contact-map">
-                <iframe class="footer-map" src="https://www.google.com/maps/embed?..." width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                <iframe class="footer-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.5284422204566!2d112.0118835147775!3d-7.734893194098485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e783638c4b92b61%3A0x67990c06a382103e!2sPengadilan%20Negeri%20Kediri!5e0!3m2!1sid!2sid!4v1628164009778!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <section class="footer">
         <p class="footer_copyright">© Pengadilan Negeri Kediri 2025</p>
     </section>
 
-    <!-- WhatsApp Bubble -->
     <section class="whatsapp-buble" onclick="redirectToWhatsApp()">
-        <dotlottie-player src="https://lottie.host/.../dnHEokdL1z.lottie" background="transparent" speed="1" style="width: 100%; height: 100%" loop autoplay></dotlottie-player>
+        <dotlottie-player src="https://lottie.host/445c500f-634c-4bab-aa0a-0eb65c5c7c04/dnHEokdL1z.lottie" background="transparent" speed="1" style="width: 100%; height: 100%" loop autoplay></dotlottie-player>
     </section>
 
     <script src="script/script.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
-    <script>
-        VANTA.FOG({
-            el: "#vanta",
-            mouseControls: true,
-            touchControls: true,
-            gyroControls: false,
-            minHeight: 200.00,
-            minWidth: 200.00,
-            highlightColor: 0x41457,
-            midtoneColor: 0x6905a4,
-            lowlightColor: 0x2f0470,
-            baseColor: 0x90150,
-            blurFactor: 0.50,
-            speed: 1.00,
-            zoom: 0.50
-        })
-    </script>
     <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
 </body>
 
