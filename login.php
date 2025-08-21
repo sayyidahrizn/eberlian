@@ -2,96 +2,65 @@
 session_start();
 include 'db.php';
 
-// Redirect jika sudah login
+// Jika sudah login, langsung ke dashboard admin
 if (isset($_SESSION['user_id'])) {
-    if ($_SESSION['role'] === 'admin') {
-        header("Location: tampil_dataAdmin.php");
-    } else {
-        header("Location: tampil_data.php");
-    }
+    header("Location: tampil_dataAdmin.php");
     exit;
 }
 
-$error_message = '';
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+// Proses login
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username']);
-    $password = $_POST['password'];
+    $password = trim($_POST['password']);
 
-    $query = $conn->prepare("SELECT id, username, password, role FROM users WHERE username = ?");
-    $query->bind_param("s", $username);
-    $query->execute();
-    $result = $query->get_result();
+    // Cek username
+    $stmt = $conn->prepare("SELECT * FROM users WHERE username = ? LIMIT 1");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
     if ($result->num_rows === 1) {
         $user = $result->fetch_assoc();
-        
-        // Jika password hash cocok
+
+        // Verifikasi password
         if (password_verify($password, $user['password'])) {
-            $login_success = true;
-        }
-        // Jika password di DB masih plain text dan cocok
-        elseif ($password === $user['password']) {
-            $login_success = true;
-
-            // Auto update ke hash
-            $new_hashed = password_hash($password, PASSWORD_DEFAULT);
-            $update = $conn->prepare("UPDATE users SET password = ? WHERE id = ?");
-            $update->bind_param("si", $new_hashed, $user['id']);
-            $update->execute();
-            $update->close();
-        }
-        else {
-            $login_success = false;
-        }
-
-        // Jika login sukses
-        if ($login_success) {
+            // Simpan session
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
-            $_SESSION['role'] = $user['role'];
+            $_SESSION['role'] = $user['role']; // ✅ Tambahkan ini
 
-            if ($user['role'] === 'admin') {
-                header("Location: tampil_dataAdmin.php");
-            } else {
-                header("Location: tampil_data.php");
-            }
-            exit();
+            // Redirect ke halaman admin
+            header("Location: tampil_dataAdmin.php");
+            exit;
         } else {
-            $error_message = "Username atau password salah.";
+            $error = "Password salah!";
         }
-
     } else {
-        $error_message = "Username atau password salah.";
+        $error = "Username tidak ditemukan!";
     }
-    $query->close();
 }
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <title>Login Admin</title>
     <link rel="stylesheet" href="block/login.css">
 </head>
 <body>
-<div class="login-container">
-    <h2>Login</h2>
-    <?php if (!empty($error_message)): ?>
-        <p class="error"><?= htmlspecialchars($error_message) ?></p>
-    <?php endif; ?>
-    <?php if (isset($_GET['success'])): ?>
-        <p class="success"><?= htmlspecialchars($_GET['success']) ?></p>
-    <?php endif; ?>
-    <form method="POST">
-        <label>Username:</label>
-        <input type="text" name="username" required>
+    <div class="login-container">
+        <h2>Login Admin</h2>
+        <?php if (!empty($error)) echo "<p class='error'>$error</p>"; ?>
+        <form method="POST" action="">
+            <label>Username</label>
+            <input type="text" name="username" required>
 
-        <label>Password:</label>
-        <input type="password" name="password" required>
+            <label>Password</label>
+            <input type="password" name="password" required>
 
-        <button type="submit">Login</button>
-    </form>
-    <p>Belum punya akun? <a href="register.php">Daftar di sini</a></p>
-</div>
+            <button type="submit">Login</button>
+        </form>
+    </div>
 </body>
 </html>

@@ -1,5 +1,19 @@
 <?php
+session_start();
 include 'db.php';
+
+// Cek apakah sudah login
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit;
+}
+
+// Cek apakah role = admin
+if ($_SESSION['role'] !== 'admin') {
+    // Kalau bukan admin, tendang ke halaman user biasa
+    header("Location: index.php");
+    exit;
+}
 
 $result = mysqli_query($conn, "SELECT * FROM users ORDER BY created_at DESC");
 ?>
@@ -18,8 +32,18 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY created_at DESC");
         <li><a href="tampil_dataAdmin.php">Pendaftar</a></li>
         <li><a href="tampil_dataAdmin.php">File Verifikasi</a></li>
         <li><a href="user.php">User</a></li>
-        <li><a href="login.php">Logout</a></li>
     </ul>
+<!-- Bagian bawah sidebar -->
+    <div class="logout-section">
+        <?php if (isset($_SESSION['username'])): ?>
+            <a href="logout.php" class="logout-link">
+                <?= htmlspecialchars($_SESSION['username']) ?> 
+                <span class="logout-icon">⏻</span>
+            </a>
+        <?php else: ?>
+            <a href="logout.php" class="logout-link">Logout <span class="logout-icon">⏻</span></a>
+        <?php endif; ?>
+    </div>
 </div>
 
 <div class="content">

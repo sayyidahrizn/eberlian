@@ -2,6 +2,12 @@
 session_start();
 include 'db.php';
 
+// === Cek apakah user sudah login dan role-nya admin ===
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
+    header("Location: login.php");
+    exit;
+}
+
 // Mendapatkan jalur absolut ke folder 'uploads'
 $upload_dir = realpath(__DIR__ . '/uploads/');
 
@@ -126,8 +132,19 @@ if (isset($_SESSION['popup_message'])) {
         <li><a href="tampil_dataAdmin.php">Pendaftar</a></li>
         <li><a href="file.php" class="active">File Verifikasi</a></li>
         <li><a href="user.php">User</a></li>
-        <li><a href="logout.php">Logout</a></li>
     </ul>
+
+    <!-- Bagian bawah sidebar -->
+    <div class="logout-section">
+        <?php if (isset($_SESSION['username'])): ?>
+            <a href="logout.php" class="logout-link">
+                <?= htmlspecialchars($_SESSION['username']) ?> 
+                <span class="logout-icon">⏻</span>
+            </a>
+        <?php else: ?>
+            <a href="logout.php" class="logout-link">Logout <span class="logout-icon">⏻</span></a>
+        <?php endif; ?>
+    </div>
 </div>
 
 <div class="main-content">
@@ -168,7 +185,6 @@ if (isset($_SESSION['popup_message'])) {
         <?php $no = $offset + 1; while($row = mysqli_fetch_assoc($result)): ?>
             <?php
                 $id = $row['id'];
-                // Menggunakan kolom surat_persetujuan sesuai dengan yang Anda berikan
                 $suratPersetujuanPath = $row['surat_persetujuan'] ?? '';
                 $linkSurat = "<span>-</span>";
                 if (!empty($suratPersetujuanPath)) {

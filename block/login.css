@@ -98,3 +98,16 @@ body {
     margin-bottom: 15px;
     font-size: 14px;
 }
+
+.login-info {
+    margin-top: 15px;
+    padding: 10px;
+    font-size: 13px;
+    color: #fff;
+    background: #003366;
+    border-radius: 8px;
+    text-align: center;
+}
+.login-info strong {
+    color: #ffcc00;
+}

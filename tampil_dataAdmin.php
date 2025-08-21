@@ -2,6 +2,13 @@
 session_start();
 include 'db.php';
 
+// ==== CEK LOGIN & ROLE ADMIN ====
+if (!isset($_SESSION['user_id'])) {
+    // Belum login
+    header("Location: login.php");
+    exit;
+}
+
 // Pagination
 $limit = 10;
 $page = isset($_GET['page']) && is_numeric($_GET['page']) ? intval($_GET['page']) : 1;
@@ -58,8 +65,19 @@ function createDownloadLink($id) {
         <li><a href="tampil_dataAdmin.php">Pendaftar</a></li>
         <li><a href="file.php">File Verifikasi</a></li>
         <li><a href="user.php">User</a></li>
-        <li><a href="logout.php">Logout</a></li>
     </ul>
+
+    <!-- Bagian bawah sidebar -->
+    <div class="logout-section">
+        <?php if (isset($_SESSION['username'])): ?>
+            <a href="logout.php" class="logout-link">
+                <?= htmlspecialchars($_SESSION['username']) ?> 
+                <span class="logout-icon">⏻</span>
+            </a>
+        <?php else: ?>
+            <a href="logout.php" class="logout-link">Logout <span class="logout-icon">⏻</span></a>
+        <?php endif; ?>
+    </div>
 </div>
 
 <div class="main-content">
