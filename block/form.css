@@ -67,18 +67,25 @@ body {
     resize: vertical;
 }
 
-/* Tombol Submit */
-.submit-btn {
-    width: 100%;
-    padding: 12px;
-    background-color: #003366;
-    color: white;
+/* Tombol Umum */
+.btn {
+    width: 100%;              /* Full lebar */
+    padding: 15px;
     font-size: 16px;
     font-weight: bold;
     border: none;
     border-radius: 10px;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
+    display: block;           /* Biar tidak sejajar */
+    margin-top: 15px;         /* Jarak antar tombol */
+    text-align: center;
+}
+
+/* Tombol Kirim */
+.submit-btn {
+    background-color: #003366;
+    color: white;
 }
 
 .submit-btn:hover {
@@ -86,15 +93,13 @@ body {
     transform: translateY(-1px);
 }
 
+/* Tombol Batal */
 .cancel-btn {
     background-color: #ccc;
     color: #000;
-    font-weight: bold;
-    margin-top: 15px;
 }
 
 .cancel-btn:hover {
     background-color: #bbb;
     transform: translateY(-1px);
 }
-
